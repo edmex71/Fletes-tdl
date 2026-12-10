@@ -2,7 +2,7 @@ import re, sys, json, collections, subprocess
 PDF, OUT = sys.argv[1], sys.argv[2]
 COLS = ['M','A','B2','B3','B4','C2','C3','C4','C5','C6','C7','C8','C9','EEA','EEC']
 txt = subprocess.run(['pdftotext','-layout',PDF,'-'],capture_output=True,text=True,check=True).stdout
-DATE = re.compile(r'(Abr \d{1,2}/\d{4}|Julio \d{2} \d{4})')
+DATE = re.compile(r'(Abr \d{1,2}/\d{4}|Nov \d{1,2}/\d{4}|Julio \d{2} \d{4})')
 rows = []; avisos = []
 
 for pno, page in enumerate(txt.split('\f'), 1):

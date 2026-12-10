@@ -6,7 +6,7 @@ function escapar(s){
 const GASTO_CHOFER_POR_BLOQUE=1800 // gastos de viaje y chofer por cada bloque de horas
 const HORAS_POR_BLOQUE=12          // cada bloque, completo o iniciado, cuesta GASTO_CHOFER_POR_BLOQUE
 
-// Tarifas de casetas: CAPUFE vigentes desde 13-abr-2026. Las estimadas pueden variar hasta este %.
+// Tarifas de casetas: la vigencia (campo "desde") sale de los datos; CAPUFE = la fecha más reciente. Las estimadas pueden variar hasta este %.
 // Solo se muestra como aviso; NO se suma al costo hasta tener una base actualizada.
 const AJUSTE_CASETAS_MAX=0.09
 
@@ -83,6 +83,22 @@ function alternarCaseta(k){
 }
 function filaCaseta(k,html,activa){
  return `<label style="display:block${activa?"":";opacity:.5;text-decoration:line-through"}"><input type="checkbox" style="width:auto;margin:0 6px 0 0"${activa?" checked":""} onchange="alternarCaseta('${k.replace(/'/g,"")}')">${html}</label>`
+}
+
+// Vigencia de las tarifas: fecha más reciente de la base (CAPUFE) y aviso de las casetas detectadas con tarifa anterior
+const _MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]
+function fechaCorta(iso){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||"");return m?`${+m[3]}-${_MES[+m[2]-1]}-${m[1]}`:(iso||"")}
+function vigenciaTarifas(con){
+ const cuenta={}  // la vigencia de CAPUFE es la fecha que más tramos de la base comparten
+ CASETAS_TARIFA.forEach(c=>c.tr.forEach(t=>{cuenta[t.desde]=(cuenta[t.desde]||0)+1}))
+ const max=Object.keys(cuenta).sort((x,y)=>cuenta[y]-cuenta[x]||(x<y?1:-1))[0]||""
+ const viejas=(con||[]).filter(x=>x.desde&&x.desde<max)
+ let otras=""
+ if(viejas.length){
+  const f=[...new Set(viejas.map(x=>x.desde))].sort().map(fechaCorta).join(", ")
+  otras=` ${viejas.length} caseta${viejas.length>1?"s":""} de otros operadores con su última tarifa conocida (${f}); pueden haber subido.`
+ }
+ return {capufe:fechaCorta(max),otras}
 }
 
 // ---- Ferry (Baja Ferries, tarifas de vehículos de carga con IVA vigentes desde el 15-oct-2026, viaje sencillo) ----
@@ -189,7 +205,8 @@ function calcularFlete(){
  const destino=document.getElementById("destino").value
  const tiempo=calcularTiempo(kmTotal,ejes)
 
- // Aviso: las casetas con tarifa son de abr-2026 (CAPUFE). Solo las estimadas pueden estar desactualizadas.
+ // Aviso: vigencia de las tarifas (CAPUFE = fecha más reciente de la base; otros operadores, su última tarifa conocida).
+ const vig=vigenciaTarifas(det?det.con:[])
  let avisoCasetas="", avisoCorto=""
  if(!usoEstimadoPorKm && totalEst>0){
   const sube2=totalEst*AJUSTE_CASETAS_MAX
@@ -223,7 +240,7 @@ function calcularFlete(){
  <h3>CASETAS EN RUTA</h3>
  ${det&&(det.con.length||nEst||ignoradas.size)?"<small>Desmarca las que no correspondan a tu ruta y el total se recalcula.</small><br>":""}
  ${lista||"No se detectaron casetas en la ruta.<br>"}
- <small>Tarifas CAPUFE (FONADIN y Fideicomiso 358) vigentes desde abr-2026 para camión de ${ejes} ejes; pueden haber subido. Las marcadas (est.) son aproximadas.</small>
+ <small>Tarifas CAPUFE (FONADIN y Fideicomiso 358) vigentes desde ${vig.capufe} para camión de ${ejes} ejes.${vig.otras} Las marcadas (est.) son aproximadas.</small>
  `
 
  document.getElementById("resultado").innerHTML=html
@@ -233,7 +250,7 @@ function calcularFlete(){
 
  if(typeof mostrarBotonAvance==="function") mostrarBotonAvance(currentRoute.length>0)
  ultimoCalculo={
-  origen,destino,km:kmTotal,kmIda:km,redondo,ejes,vel,tiempo,rend,litros,dieselCosto,
+  origen,destino,vigencia:vig.capufe,km:kmTotal,kmIda:km,redondo,ejes,vel,tiempo,rend,litros,dieselCosto,
   casetasTarifa:det?det.con.map(c=>({nombre:c.nombre+(redondo?" (×2)":""),monto:c.monto*f})):[],
   ruta:currentRoute,
   casetasMapa:det?det.con.map(c=>{const p=currentRoute[Math.min(currentRoute.length-1,Math.round(c.pos))];return {lon:p[0],lat:p[1]}}):[],
@@ -412,7 +429,7 @@ async function generarImagenCostos(){
  ctx.fillStyle="#666"
  ctx.font="15px Arial"
  if(c.avisoCorto) ctx.fillText(c.avisoCorto,30,alto-46,740)
- ctx.fillText("Tarifas CAPUFE abr-2026 (camión de "+c.ejes+" ejes). Las estimadas son aproximadas.",30,alto-20,740)
+ ctx.fillText("Tarifas CAPUFE vigentes desde "+(c.vigencia||"")+" (camión de "+c.ejes+" ejes). Las estimadas son aproximadas.",30,alto-20,740)
 
  setEstado("Imagen lista")
  entregarImagen(canvas,"costos.jpg","Costos del flete")
