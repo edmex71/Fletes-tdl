@@ -251,3 +251,6 @@ Si la ruta usa ferry, el precio «Por km» = precio por km normal (km por carret
 - Base de casetas regenerada con el PDF "Tarifas vigentes 2026" (en vigor 30-nov-2026): 194 tramos con precio nuevo (camión 5 ejes, de +1 % a +22 %, mediana +4.3 %).
 - Nuevas casetas de la autopista Jala–Las Varas (Nayarit): Amado Nervo y Compostela.
 - Siguen con precio del 24-oct (Traza/SICT, aún sin actualizar): 91 casetas que no están en el PDF de CAPUFE (autopistas concesionadas y de otros operadores).
+
+## PR 88 - Vigencia de las tarifas en pantalla e imagen
+- El pie de CASETAS EN RUTA y la imagen de costos dicen desde qué fecha rigen las tarifas CAPUFE (la fecha que sale de la base, hoy 30-nov-2026) y cuántas casetas detectadas son de otros operadores con una fecha anterior. Antes decía fijo "abr-2026".
