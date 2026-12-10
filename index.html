@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0b1f3a">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'"/>
 </head>
 <body>
 
@@ -30,7 +30,7 @@
 
 <header class="header">
 <img src="logo.png" alt="">
-<h1>Flete TDL <small id="version" style="font-size:12px;font-weight:normal;opacity:.7">PR 88</small> <button type="button" onclick="borrar()" style="font-size:12px;padding:2px 8px;margin-left:6px;width:auto;display:inline-block">🗑 Borrar</button> <button type="button" id="btn_avance" onclick="abrirAvance()" style="display:none;font-size:12px;padding:2px 8px;margin-left:6px;width:auto">📍 Avance</button> <button type="button" id="btn_actualizar" onclick="actualizarApp(this)" style="display:none;font-size:12px;padding:2px 8px;margin-left:6px;width:auto">↻ Actualizar</button> <button type="button" id="btn_instalar" onclick="instalarApp()" style="display:none;font-size:12px;padding:2px 8px;margin-left:6px;width:auto">⬇ Instalar app</button></h1>
+<h1>Flete TDL <small id="version" style="font-size:12px;font-weight:normal;opacity:.7">PR 89</small> <button type="button" onclick="borrar()" style="font-size:12px;padding:2px 8px;margin-left:6px;width:auto;display:inline-block">🗑 Borrar</button> <button type="button" id="btn_avance" onclick="abrirAvance()" style="display:none;font-size:12px;padding:2px 8px;margin-left:6px;width:auto">📍 Avance</button> <button type="button" id="btn_actualizar" onclick="actualizarApp(this)" style="display:none;font-size:12px;padding:2px 8px;margin-left:6px;width:auto">↻ Actualizar</button> <button type="button" id="btn_instalar" onclick="instalarApp()" style="display:none;font-size:12px;padding:2px 8px;margin-left:6px;width:auto">⬇ Instalar app</button></h1>
 </header>
 
 <div class="container">
@@ -166,7 +166,7 @@
 
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" onerror="document.write('<script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js&quot;><\/script>')"></script>
 <script src="casetas_data.js"></script>
 <script src="geocoder.js"></script>
 <script src="router.js"></script>

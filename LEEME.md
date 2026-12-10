@@ -254,3 +254,6 @@ Si la ruta usa ferry, el precio «Por km» = precio por km normal (km por carret
 
 ## PR 88 - Vigencia de las tarifas en pantalla e imagen
 - El pie de CASETAS EN RUTA y la imagen de costos dicen desde qué fecha rigen las tarifas CAPUFE (la fecha que sale de la base, hoy 30-nov-2026) y cuántas casetas detectadas son de otros operadores con una fecha anterior. Antes decía fijo "abr-2026".
+
+## PR 89 - Mapa: respaldo si el CDN de Leaflet falla
+- El estilo y el script del mapa (Leaflet) se piden a unpkg; si falla, se piden a jsDelivr, y el service worker guarda una copia. Así el mapa no sale desacomodado (mosaicos sueltos) cuando un CDN tarda o falla.
