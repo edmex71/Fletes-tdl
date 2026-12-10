@@ -40,8 +40,8 @@
 
 ## Cómo actualizar tarifas
 Cuando salga un PDF nuevo de CAPUFE:
-1. `python3 parse_pdf.py` lee el PDF y genera `rows.json` (ajusta las rutas dentro del script).
-2. `python3 pdf_a_csv.py rows.json tarifas.csv` lo convierte al CSV (nombres de plazas en `NOMBRES`).
+1. `python3 parse_pdf.py PDF rows.json` lee el PDF y genera `rows.json` (reconoce fechas Abr, Nov y Julio; si CAPUFE usa otro mes, agrégalo en `DATE`).
+2. `python3 pdf_a_csv.py rows.json tarifas.csv` lo convierte al CSV (nombres de plazas en `NOMBRES`; la vigencia sale de cada fila; descarta tramos con asterisco/descuento y camiones con 0 = no pasan).
 3. `python3 build_casetas.py tarifas.csv dataset_tolls.js casetas_data.js` genera los datos de la app (`dataset_tolls.js` es la base de OpenStreetMap).
 
 - Palmillas Bis, Querétaro Bis y San Marcos Bis (casetas complementarias que se abren para desahogar tráfico), Chamapa–Lechería (nombre de la autopista) y Lechería Retorno no están en la base: se excluyen en `EXCLUIR` de `build_casetas.py`.
@@ -246,3 +246,8 @@ Si la ruta usa ferry, el precio «Por km» = precio por km normal (km por carret
 
 ## PR 86 - Arreglo de la tarea que mantiene Supabase activo
 - El archivo de la tarea tenía un error de formato (dos puntos dentro de un nombre) y GitHub no la ejecutaba; corregido.
+
+## PR 87 - Tarifas CAPUFE del 30 de noviembre de 2026
+- Base de casetas regenerada con el PDF "Tarifas vigentes 2026" (en vigor 30-nov-2026): 194 tramos con precio nuevo (camión 5 ejes, de +1 % a +22 %, mediana +4.3 %).
+- Nuevas casetas de la autopista Jala–Las Varas (Nayarit): Amado Nervo y Compostela.
+- Siguen con precio del 24-oct (Traza/SICT, aún sin actualizar): 91 casetas que no están en el PDF de CAPUFE (autopistas concesionadas y de otros operadores).
