@@ -1,0 +1,37 @@
+name: Descargar Leaflet
+on:
+  push:
+    branches: [leaflet-local]
+    paths: [".github/workflows/descargar-leaflet.yml"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version de Leaflet"
+        default: "1.9.4"
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar Leaflet de npm
+        env:
+          VER: ${{ github.event.inputs.version || '1.9.4' }}
+        run: |
+          mkdir -p /tmp/lf && cd /tmp/lf
+          npm pack leaflet@$VER
+          tar xzf leaflet-*.tgz
+          cd -
+          rm -rf lib/leaflet
+          mkdir -p lib/leaflet
+          cp -r /tmp/lf/package/dist/leaflet.js /tmp/lf/package/dist/leaflet.css /tmp/lf/package/dist/images lib/leaflet/
+          echo "$VER" > lib/leaflet/VERSION
+      - name: Guardar en la rama
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add lib/leaflet
+          git diff --cached --quiet && exit 0
+          git commit -m "Leaflet descargado de npm (copia propia)"
+          git push
