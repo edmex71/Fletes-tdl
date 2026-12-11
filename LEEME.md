@@ -260,3 +260,6 @@ Si la ruta usa ferry, el precio «Por km» = precio por km normal (km por carret
 
 ## PR 90 - Leaflet propio
 Leaflet 1.9.4 ahora vive en `lib/leaflet/` (js, css e imagenes), descargado de npm por el proceso `.github/workflows/descargar-leaflet.yml`. Si el archivo propio falla, se usa jsDelivr como respaldo. Para actualizar: Actions > "Descargar Leaflet" > Run workflow, con la version deseada (queda en la rama que se elija; revisar y mezclar). Cambiar tambien la version en el respaldo de index.html si cambia.
+
+## PR 91 - Boton Salir
+Boton "⏻ Salir" junto a Borrar: borra la sesion (usuario/admin, que solo vive en memoria) y recarga la app, que vuelve a pedir usuario y contrasena. El historial guardado en el telefono no se borra.

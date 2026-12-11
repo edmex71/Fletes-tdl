@@ -27,6 +27,7 @@
   gate.innerHTML='<div class="caja"><h2 style="margin:0 0 10px">Flete TDL</h2><label>Usuario</label><input id="acc_u" autocapitalize="none" autocomplete="username"><label>Contraseña</label><input id="acc_p" type="password" autocomplete="current-password"><div id="acc_msg"></div><button id="acc_ok" type="button">Entrar</button></div>';
   document.documentElement.appendChild(gate);
   function msg(t){document.getElementById('acc_msg').textContent=t||''}
+  window.salir=function(){ls('tdl_admin',null);ls('tdl_token',null);ls('tdl_vence',null);ls('tdl_expira',null);location.reload()}
   function abrir(){gate.style.display='none'}
   function cerrar(){gate.style.display='flex'}
   async function entrar(){
