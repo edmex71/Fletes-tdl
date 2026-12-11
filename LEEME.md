@@ -257,3 +257,6 @@ Si la ruta usa ferry, el precio «Por km» = precio por km normal (km por carret
 
 ## PR 89 - Mapa: respaldo si el CDN de Leaflet falla
 - El estilo y el script del mapa (Leaflet) se piden a unpkg; si falla, se piden a jsDelivr, y el service worker guarda una copia. Así el mapa no sale desacomodado (mosaicos sueltos) cuando un CDN tarda o falla.
+
+## PR 90 - Leaflet propio
+Leaflet 1.9.4 ahora vive en `lib/leaflet/` (js, css e imagenes), descargado de npm por el proceso `.github/workflows/descargar-leaflet.yml`. Si el archivo propio falla, se usa jsDelivr como respaldo. Para actualizar: Actions > "Descargar Leaflet" > Run workflow, con la version deseada (queda en la rama que se elija; revisar y mezclar). Cambiar tambien la version en el respaldo de index.html si cambia.
