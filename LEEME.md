@@ -263,3 +263,6 @@ Leaflet 1.9.4 ahora vive en `lib/leaflet/` (js, css e imagenes), descargado de n
 
 ## PR 91 - Boton Salir
 Boton "⏻ Salir" junto a Borrar: borra la sesion (usuario/admin, que solo vive en memoria) y recarga la app, que vuelve a pedir usuario y contrasena. El historial guardado en el telefono no se borra.
+
+## PR 92 - Hosting propio sin Supabase
+`servidor/` trae el backend PHP + SQLite (api.php, config.php, instalar.php, .htaccess) con la misma logica que las funciones de Supabase (login, validar, admin_listar, admin_guardar, admin_desactivar; bloqueo 5 fallos/15 min usuario y 10/10 min admin; sesiones de 7 dias; claves con password_hash). `acceso.js` usa Supabase solo en github.io; en cualquier otro dominio usa `api.php`. Detalles en servidor/LEEME-HOSTING.md. GitHub Pages sigue funcionando igual.

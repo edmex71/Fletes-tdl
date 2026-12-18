@@ -5,12 +5,20 @@
   var KEY_SB='sb_publishable_mM79u2QLOiIIDiDAaJEl-Q_xyPTov2z';
   var MEM={};['tdl_admin','tdl_token','tdl_vence','tdl_expira'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
   function ls(k,v){if(k.indexOf('tdl_')===0){if(v===undefined)return MEM[k]||null;if(v===null)delete MEM[k];else MEM[k]=v;return}try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+  // En GitHub Pages sigue usando Supabase; en transportesdleon.com (u otro hosting propio) usa api.php
+  var USAR_SB=/github\.io$/.test(location.hostname);
   async function rpc(fn,args){
     var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},15000);
     var r;
-    try{r=await fetch(URL_SB+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,headers:{'apikey':KEY_SB,'Authorization':'Bearer '+KEY_SB,'Content-Type':'application/json'},body:JSON.stringify(args)})}finally{clearTimeout(tm)}
-    if(!r.ok)throw new Error('http '+r.status);
-    return r.json();
+    try{
+      r=USAR_SB
+        ?await fetch(URL_SB+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,headers:{'apikey':KEY_SB,'Authorization':'Bearer '+KEY_SB,'Content-Type':'application/json'},body:JSON.stringify(args)})
+        :await fetch('api.php?fn='+encodeURIComponent(fn),{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(args)})
+    }finally{clearTimeout(tm)}
+    if(!r.ok&&USAR_SB)throw new Error('http '+r.status);
+    var j;try{j=await r.json()}catch(e){throw new Error('http '+r.status)}
+    if(!r.ok&&!(j&&j.error))throw new Error('http '+r.status);
+    return j;
   }
   function fechaTxt(iso){return new Date(iso).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'})}
   var estilo=document.createElement('style');
